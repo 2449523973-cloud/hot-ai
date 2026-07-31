@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>HOT AI 热爱 - 社媒AI自动化营销平台</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/chat.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+</head>
+<body>
+<button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="菜单">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content" id="main-content">
+        <div class="page-loading" style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-size:16px">
+            <div class="spinner"></div>
+        </div>
+    </main>
+</div>
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()" style="display:none">
+    <div id="modal-content" onclick="event.stopPropagation()"></div>
+</div>
+<div id="toast-container" style="position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:8px"></div>
+<div id="chat-panel" style="display:none"></div>
+<script src="/js/core.js"></script>
+<script src="/js/pages.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

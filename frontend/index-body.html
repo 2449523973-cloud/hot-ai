@@ -1,0 +1,973 @@
+<body>
+<button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="菜单">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4))">
+                    <defs>
+                        <linearGradient id="flameOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#fff3a0"/>
+                            <stop offset="40%" stop-color="#ffd800"/>
+                            <stop offset="100%" stop-color="#ff6b35"/>
+                        </linearGradient>
+                        <linearGradient id="flameInner" x1="50%" y1="30%" x2="50%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="60%" stop-color="#ffec8b"/>
+                            <stop offset="100%" stop-color="#ff9933"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 主火焰轮廓 -->
+                    <path d="M16 2 C 15 7, 9 10, 9 17 C 9 23.5, 12 28, 16 28 C 20 28, 23 23.5, 23 17 C 23 13, 21 11, 19 9 C 20 12, 18 14, 17 14 C 18 10, 17 6, 16 2 Z" fill="url(#flameOuter)"/>
+                    <!-- 内焰 -->
+                    <path d="M16 11 C 15 14, 13 16, 13 20 C 13 24, 14.5 26, 16 26 C 17.5 26, 19 24, 19 20 C 19 18, 18 16.5, 17.5 15 C 18 17, 17 18.5, 16.5 18.5 C 17 16, 16.5 13, 16 11 Z" fill="url(#flameInner)"/>
+                    <!-- 高光点 -->
+                    <ellipse cx="16" cy="21" rx="1.5" ry="2.5" fill="#ffffff" opacity="0.85"/>
+                </svg>
+            </div>
+            <div class="brand-info">
+                <h1>HOT AI 热爱</h1>
+                <p>社媒AI自动化营销</p>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">工作台</div>
+            <div class="nav-item active" data-page="dashboard" onclick="go('dashboard')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                数据概览
+            </div>
+            <div class="nav-item" data-page="contents" onclick="go('contents')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                内容管理
+            </div>
+            <div class="nav-item" onclick="toggleChat()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                AI 创作
+            </div>
+            <div class="nav-item" data-page="studio" onclick="go('studio')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                AI 画室
+            </div>
+            <div class="nav-item" data-page="canvas" onclick="go('canvas')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg>
+                无限画布
+            </div>
+            <div class="nav-item" data-page="calendar" onclick="go('calendar')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                发布日历
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">管理</div>
+            <div class="nav-item" data-page="accounts" onclick="go('accounts')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+                账号中心
+            </div>
+            <div class="nav-item" data-page="tasks" onclick="go('tasks')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                自动化任务
+            </div>
+            <div class="nav-item" data-page="media" onclick="go('media')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                素材库
+            </div>
+            <div class="nav-item" data-page="templates" onclick="go('templates')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                风格模板
+            </div>
+        </div>
+
+        <div class="nav-group" id="nav-group-system">
+            <div class="nav-group-title">系统</div>
+            <div class="nav-item" data-page="models" onclick="go('models')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                模型设置
+            </div>
+            <div class="nav-item" data-page="logs" onclick="go('logs')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                发帖日志
+            </div>
+        </div>
+
+        <div class="nav-group" id="nav-group-admin">
+            <div class="nav-group-title">后台</div>
+            <div class="nav-item" data-page="admin" onclick="go('admin')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                后台管理
+            </div>
+        </div>
+
+        <div class="sidebar-footer" style="flex-direction:column;gap:8px;align-items:stretch">
+            <div id="user-info" style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(255,107,53,0.06);border-radius:6px;font-size:11px">
+                <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#ff4d1a);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px" id="user-avatar">?</div>
+                <div style="flex:1;min-width:0;overflow:hidden">
+                    <div style="font-size:12px;font-weight:600;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="user-nick">-</div>
+                    <div style="font-size:10px;color:var(--text-muted)" id="user-role">-</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:6px" id="user-actions-loggedin">
+                <button onclick="changeMyPassword()" style="flex:1;padding:5px;font-size:10px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;cursor:pointer">改密码</button>
+                <button onclick="logout()" style="flex:1;padding:5px;font-size:10px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;cursor:pointer">退出</button>
+            </div>
+            <div style="display:flex;gap:6px;display:none" id="user-actions-anon">
+                <button onclick="window.location.href='/login?redirect=/social/'" style="flex:1;padding:6px;font-size:11px;background:linear-gradient(135deg,#ff6b35,#ff4d1a);color:white;border:none;border-radius:5px;cursor:pointer;font-weight:600">登录</button>
+                <button onclick="window.location.href='/login?tab=register'" style="flex:1;padding:6px;font-size:11px;background:transparent;color:var(--text-muted);border:1px solid var(--border);border-radius:5px;cursor:pointer">注册</button>
+            </div>
+            <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="切换浅色 / 灰色外观">
+                <span class="tt-icon" id="theme-toggle-icon">🌙</span>
+                <span id="theme-toggle-label">灰色外观</span>
+            </button>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted)">
+                <span>v1.1.0</span>
+                <span style="display:flex;align-items:center;gap:5px"><span class="dot dot-on"></span>在线</span>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-mask" onclick="toggleSidebar(false)"></div>
+
+    <main class="main">
+        <div class="main-inner">
+            <div id="app"></div>
+        </div>
+    </main>
+</div>
+
+<div class="toast-box" id="toasts"></div>
+
+<!-- 新建/编辑自动化任务弹窗 -->
+<div class="modal-overlay" id="modal-task">
+    <div class="modal">
+        <h3 id="task-modal-title">创建自动化任务</h3>
+        <form id="form-task" onsubmit="saveTask(event)">
+            <input type="hidden" name="id">
+            <div class="form-group">
+                <label>任务名称</label>
+                <input type="text" name="name" placeholder="例如：每日情绪干货推送" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>目标平台</label>
+                    <select name="platform" required onchange="_fillTaskAccounts(this.value, [...document.querySelectorAll('.task-acc-cb:checked')].map(c=>parseInt(c.value)))">
+                        <option value="xiaohongshu">小红书</option>
+                        <option value="douyin">抖音</option>
+                        <option value="wechat_channel">视频号</option>
+                        <option value="personal_website">🌐 个人网站</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>内容类型</label>
+                    <select name="content_type" onchange="toggleTaskContentType(this.value)">
+                        <option value="image_text">图文</option>
+                        <option value="video">视频</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>调度方式</label>
+                <select name="schedule_type" onchange="toggleSchedule(this.value)">
+                    <option value="recurring">循环执行</option>
+                    <option value="once">一次性</option>
+                </select>
+            </div>
+            <div class="form-group" id="cron-group">
+                <label>Cron 表达式</label>
+                <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm btn-outline" onclick="setCron('0 9 * * *')">每天9点</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="setCron('0 12 * * *')">每天12点</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="setCron('0 20 * * *')">每天20点</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="setCron('0 10 * * 1')">每周一10点</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="setCron('0 */3 * * *')">每3小时</button>
+                </div>
+                <input type="text" name="cron_expression" placeholder="分 时 日 月 周  例：0 9 * * *" value="0 9 * * *">
+                <div style="font-size:11px;color:var(--text-muted);margin-top:4px">格式：分钟 小时 日 月 周（0=周日）</div>
+            </div>
+            <div class="form-group" id="once-group" style="display:none">
+                <label>执行时间</label>
+                <input type="datetime-local" name="scheduled_at">
+            </div>
+            <div class="form-group">
+                <label>创作主题（AI自动生成内容）</label>
+                <input type="text" name="ai_topic" placeholder="例如：情绪疗愈小贴士、AI工具推荐、职场干货">
+            </div>
+            <div class="form-row" id="task-image-opts-row">
+                <div class="form-group">
+                    <label>文案风格</label>
+                    <select name="ai_style">
+                        <option value="casual">轻松日常</option>
+                        <option value="emotional">情绪共鸣</option>
+                        <option value="professional">专业干货</option>
+                        <option value="humorous">幽默趣味</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>配图风格</label>
+                    <select name="ai_image_style">
+                        <option value="photo" selected>真实摄影</option>
+                        <option value="illustration">插画手绘</option>
+                        <option value="card">信息图表</option>
+                        <option value="minimal">极简卡片</option>
+                    </select>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:2px">选"真实摄影"可锁定人物一致性</div>
+                </div>
+                <div class="form-group">
+                    <label>配图数量</label>
+                    <select name="ai_image_count">
+                        <option value="1" selected>1 张</option>
+                        <option value="2">2 张</option>
+                        <option value="3">3 张</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>图片分辨率</label>
+                    <select name="ai_image_resolution">
+                        <option value="">默认</option>
+                        <option value="1024x1024">1024×1024（1:1）</option>
+                        <option value="768x1024">768×1024（3:4 竖图）</option>
+                        <option value="1024x768">1024×768（4:3 横图）</option>
+                        <option value="720x1280">720×1280（9:16 全屏竖图）</option>
+                        <option value="1280x720">1280×720（16:9 横图）</option>
+                        <option value="1024x1536">1024×1536（2:3 长竖图）</option>
+                        <option value="1536x1024">1536×1024（3:2 长横图）</option>
+                        <option value="2048x2048">2048×2048（超清1:1）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>图片模型</label>
+                    <select name="ai_image_model">
+                        <option value="">VOD 默认</option>
+                        <optgroup label="OG (image-2)">
+                            <option value="OG|image2_high">image-2 高清 (image2_high)</option>
+                            <option value="OG|image2_medium">image-2 标准 (image2_medium)</option>
+                            <option value="OG|image2_low">image-2 流畅 (image2_low)</option>
+                        </optgroup>
+                        <optgroup label="其他模型">
+                            <option value="Hunyuan|3.0">混元 3.0</option>
+                            <option value="Hunyuan|2.5">混元 2.5</option>
+                            <option value="GG|image_3.0">GG 3.0 (image_3.0)</option>
+                            <option value="GG|image_2.0">GG 2.0 (image_2.0)</option>
+                            <option value="SI|5.0-lite">SI 5.0-lite</option>
+                            <option value="SI|4.5">SI 4.5</option>
+                            <option value="Qwen|image_2">通义万相 (image_2)</option>
+                            <option value="Kling|yin">可灵艺术 (yin)</option>
+                            <option value="Vidu|q2">Vidu q2</option>
+                            <option value="Jimeng|4.0">即梦 4.0</option>
+                            <option value="Jimeng|3.0pro">即梦 3.0 Pro</option>
+                            <option value="MJ|v8.1">Midjourney v8.1</option>
+                            <option value="MJ|v7">Midjourney v7</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row" id="task-video-opts-row" style="display:none">
+                <div class="form-group">
+                    <label>视频模型</label>
+                    <select name="ai_video_model" onchange="updateTaskVideoDuration()">
+                        <option value="">VOD 默认</option>
+                        <option value="Kling|3.0" data-durations="5,10,15">🔊 可灵 3.0（5/10/15s）</option>
+                        <option value="Kling|3.0-Omni" data-durations="5,10,15">🔊 可灵 3.0-Omni（5/10/15s）</option>
+                        <option value="Kling|3.0-turbo" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 可灵 3.0-turbo（3~15s）</option>
+                        <option value="Vidu|q3-pro" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3-pro（1~15s）</option>
+                        <option value="Vidu|q3" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3（1~15s）</option>
+                        <option value="Vidu|q3-turbo" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3-turbo（1~15s）</option>
+                        <option value="Hailuo|2.3" data-durations="6,10">🔊 海螺 2.3（6/10s）</option>
+                        <option value="Hailuo|2.3-fast" data-durations="6" data-fixed="1">🔊 海螺 2.3-fast（固定6s）</option>
+                        <option value="Hailuo|02" data-durations="6" data-fixed="1">🔊 海螺 02（固定6s）</option>
+                        <option value="Hunyuan|1.5" data-durations="5" data-fixed="1">混元 1.5（固定5s）</option>
+                        <option value="OS|2.0" data-durations="4,8,12">🔊 Sora 2.0（4/8/12s）</option>
+                        <option value="GV|3.1" data-durations="8" data-fixed="1">🔊 GV 3.1（固定8s）</option>
+                        <option value="GV|3.1-fast" data-durations="8" data-fixed="1">🔊 GV 3.1-fast（固定8s）</option>
+                        <option value="GV|3.1-lite" data-durations="8" data-fixed="1">🔊 GV 3.1-lite（固定8s）</option>
+                        <option value="PixVerse|v6" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 PixVerse v6（1~15s）</option>
+                        <option value="PixVerse|v5.6" data-durations="5,8,10">🔊 PixVerse v5.6（5/8/10s）</option>
+                        <option value="PixVerse|c1" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 PixVerse c1（1~15s · 口型同步）</option>
+                        <option value="Jimeng|3.0pro" data-durations="5,10">即梦 3.0pro（5/10s）</option>
+                        <option value="Mingmou|1.0" data-durations="5" data-fixed="1">鸣眸 1.0（固定5s）</option>
+                        <option value="H2|1.1" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15">H2 1.1（3~15s）</option>
+                        <option value="Wan|2.2" data-durations="5,10">Wan 2.2（5/10s）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>时长 / 画幅</label>
+                    <div style="display:flex;gap:6px">
+                        <select name="ai_video_duration" style="flex:1">
+                            <option value="5">5s</option>
+                            <option value="6">6s</option>
+                            <option value="8">8s</option>
+                            <option value="10" selected>10s</option>
+                            <option value="12">12s</option>
+                            <option value="15">15s</option>
+                        </select>
+                        <select name="ai_video_aspect" style="flex:1">
+                            <option value="9:16" selected>9:16 竖屏</option>
+                            <option value="16:9">16:9 横屏</option>
+                            <option value="1:1">1:1 方形</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>关键词</label>
+                <input type="text" name="ai_keywords" placeholder="逗号分隔">
+            </div>
+            <div class="form-group">
+                <label>补充指令（可选）</label>
+                <textarea name="ai_extra" placeholder="如：要像真人日记风格、不要emoji列表" style="min-height:60px"></textarea>
+            </div>
+            <div class="form-group">
+                <label>绑定账号（可多选）</label>
+                <div id="task-account-list" style="max-height:180px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:6px">
+                    <!-- 动态填充 -->
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:4px">勾选自动发布时使用的账号，不选则用平台默认账号</div>
+            </div>
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                    <input type="checkbox" name="auto_publish" style="accent-color:var(--fire-1);width:18px;height:18px;cursor:pointer">
+                    <span>生成后自动发布到绑定账号</span>
+                </label>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:4px">勾选后任务到期时自动发布，否则仅生成内容</div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+                <button type="button" class="btn btn-outline" onclick="closeM('modal-task')">取消</button>
+                <button type="submit" class="btn btn-primary">保存任务</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 聊天悬浮球（放在每个page-header里由JS动态插入，此处保留隐藏的模板） -->
+<div class="chat-fab" id="chat-fab" onclick="toggleChat()" title="点我进行创作" style="display:none">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.3));flex-shrink:0">
+        <defs>
+            <linearGradient id="fabIconGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="70%" stop-color="#ffec8b"/>
+                <stop offset="100%" stop-color="#fff3a0"/>
+            </linearGradient>
+        </defs>
+        <path d="M16 3 C 14.5 7, 8.5 11, 8.5 17.5 C 8.5 24, 11.5 29, 16 29 C 20.5 29, 23.5 24, 23.5 17.5 C 23.5 13, 21 11, 19 8.5 C 20 12, 18 14, 17 14 C 18.5 10, 17 6, 16 3 Z" fill="url(#fabIconGrad)"/>
+        <ellipse cx="16" cy="22" rx="2" ry="3" fill="#ffffff" opacity="0.9"/>
+    </svg>
+    <span class="chat-fab-text">创作</span>
+    <span class="chat-fab-badge">AI</span>
+</div>
+
+<!-- 聊天面板 -->
+<div class="chat-panel" id="chat-panel">
+    <div class="chat-header">
+        <div>
+            <h4>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:#ff6b35"><path d="M13 2L4.09 12.11a1 1 0 0 0 .76 1.65H11l-1 8.24 8.91-10.11a1 1 0 0 0-.76-1.65H13V2z"/></svg>
+                HOT AI 热爱 · 创作助手
+            </h4>
+            <p>一句话帮你搞定内容创作</p>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+            <button onclick="toggleChatMini()" id="chat-fs-btn" title="缩小 / 放大" style="background:transparent;border:none;color:var(--text-muted);font-size:16px;cursor:pointer;padding:4px 8px">🔲</button>
+            <button class="chat-close" onclick="toggleChat()">×</button>
+        </div>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <div class="chat-msg bot">你好呀！我是 HOT AI 热爱 创作助手 🔥<br>试试对我说：<br><br>• 写一篇关于失眠的小红书帖子<br>• 给我来一个关于美食探店的笔记<br>• 帮我做一个AI工具推荐的内容<br><br>或者直接聊天都行~</div>
+    </div>
+    <div class="chat-quick" id="chat-quick">
+        <span class="chat-quick-btn" onclick="sendQuick('写一篇情绪共鸣的小红书帖子')">情绪共鸣</span>
+        <span class="chat-quick-btn" onclick="sendQuick('来一篇美食探店笔记')">美食探店</span>
+        <span class="chat-quick-btn" onclick="sendQuick('写一个旅行分享的帖子')">旅行分享</span>
+        <span class="chat-quick-btn" onclick="sendQuick('看看我最近发了什么')">查看内容</span>
+        <span class="chat-quick-btn" onclick="openChatTplPicker()" style="background:rgba(255,107,53,0.08);border-color:var(--accent);color:var(--accent)">🎨 选风格模板</span>
+        <span class="chat-quick-btn" onclick="sendQuick('一键三端同步发布')" style="background:linear-gradient(135deg,#ff4d1a,#b71c1c);color:white;border-color:transparent">🚀 一键三端</span>
+        <span class="chat-quick-btn" onclick="sendQuick('写一篇AI工具推荐并发布')" style="background:linear-gradient(135deg,#ff6b35,#ff4d1a);color:white;border-color:transparent">🚀 写完直接发</span>
+    </div>
+    <div style="padding:6px 14px;display:none;align-items:center;gap:8px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted)">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer">
+            <input type="checkbox" id="chat-auto-publish" style="accent-color:var(--fire-1);cursor:pointer">
+            <span>生成后自动发布（需先绑定账号）</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer">
+            <input type="checkbox" id="chat-publish-all" style="accent-color:var(--fire-1);cursor:pointer">
+            <span>同时发三端（小红书+抖音+视频号）</span>
+        </label>
+    </div>
+    <!-- 模型 & 参数选择栏 -->
+    <div id="chat-params-bar" style="padding:8px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted)">
+        <!-- 场景切换 Tab -->
+        <div style="display:flex;gap:6px;margin-bottom:8px;padding:3px;background:var(--bg-input);border-radius:8px">
+            <button id="scene-tab-image" onclick="switchScene('image')" class="scene-tab active" style="flex:1;padding:6px;border:none;background:linear-gradient(90deg,#ff6b35,#ff4d1a);color:white;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🎨 图文帖子</button>
+            <button id="scene-tab-video" onclick="switchScene('video')" class="scene-tab" style="flex:1;padding:6px;border:none;background:transparent;color:var(--text-muted);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer">🎬 视频帖子</button>
+        </div>
+
+        <!-- 图文模式参数 -->
+        <div id="scene-image-params">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="color:var(--fire-1);font-size:11px">模型</span>
+                    <select id="chat-image-model" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer" onchange="updateImageParams()">
+                        <option value="">VOD 默认（自动）</option>
+                        <optgroup label="OG (image-2)">
+                            <option value="OG|image2_high">image-2 高清 (image2_high)</option>
+                            <option value="OG|image2_medium">image-2 标准 (image2_medium)</option>
+                            <option value="OG|image2_low">image-2 流畅 (image2_low)</option>
+                        </optgroup>
+                        <optgroup label="其他模型">
+                            <option value="Hunyuan|3.0">混元 3.0</option>
+                            <option value="Hunyuan|2.5">混元 2.5</option>
+                            <option value="GG|image_3.0">GG 3.0 (image_3.0)</option>
+                            <option value="GG|image_2.0">GG 2.0 (image_2.0)</option>
+                            <option value="SI|5.0-lite">SI 5.0-lite</option>
+                            <option value="SI|4.5">SI 4.5</option>
+                            <option value="Qwen|image_2">通义万相 (image_2)</option>
+                            <option value="Kling|yin">可灵艺术 (yin)</option>
+                            <option value="Vidu|q2">Vidu q2</option>
+                            <option value="Jimeng|4.0">即梦 4.0</option>
+                            <option value="Jimeng|3.0pro">即梦 3.0 Pro</option>
+                            <option value="MJ|v8.1">Midjourney v8.1</option>
+                            <option value="MJ|v7">Midjourney v7</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">📐</span>
+                    <select id="chat-aspect-ratio" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="1:1">1:1</option>
+                        <option value="3:4" selected>3:4 竖版</option>
+                        <option value="4:3">4:3 横版</option>
+                        <option value="9:16">9:16</option>
+                        <option value="16:9">16:9</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">📏</span>
+                    <select id="chat-resolution" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="1024x1024">1024×1024</option>
+                        <option value="768x1024" selected>768×1024</option>
+                        <option value="1024x768">1024×768</option>
+                        <option value="720x1280">720×1280</option>
+                        <option value="1280x720">1280×720</option>
+                        <option value="1536x1024">1536×1024</option>
+                        <option value="1024x1536">1024×1536</option>
+                        <option value="2048x2048">2048×2048</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">🖼️</span>
+                    <select id="chat-image-count" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="1" selected>1张</option>
+                        <option value="2">2张</option>
+                        <option value="3">3张</option>
+                        <option value="4">4张</option>
+                    </select>
+                </div>
+                <!-- 图生图：上传参考图（支持多张） -->
+                <div style="display:flex;align-items:center;gap:3px">
+                    <label for="chat-img-ref" style="cursor:pointer;padding:3px 8px;border:1px dashed var(--border);border-radius:5px;font-size:11px;color:var(--fire-1)" title="上传参考图（最多9张，用于按附图严格生图）">🖼️ 参考图</label>
+                    <input type="file" id="chat-img-ref" accept="image/*" multiple style="display:none" onchange="onChatImgRefChange(this)">
+                    <span id="chat-img-ref-name" style="font-size:10px;color:var(--fire-1);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+                    <span id="chat-img-ref-clear" style="display:none;cursor:pointer;color:var(--text-muted);font-size:11px" onclick="clearChatImgRefs()">✕</span>
+                </div>
+                <button onclick="toggleChatAdvanced()" style="padding:2px 8px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text-muted);font-size:10px;cursor:pointer" id="chat-advanced-toggle">⚙️ 高级</button>
+            </div>
+        </div>
+
+        <!-- 视频模式参数 -->
+        <div id="scene-video-params" style="display:none">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="color:var(--fire-1);font-size:11px">模型</span>
+                    <select id="chat-video-model" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer" onchange="updateVideoDurationOptions()">
+                        <option value="" data-durations="5,10,15" data-resolutions="720P,1080P,2K,4K">VOD 默认（自动）</option>
+                        <optgroup label="VOD AIGC（强制）">
+                            <option value="Kling|3.0" data-durations="5,10,15" data-resolutions="720P,1080P,2K,4K">🔊 可灵 3.0（5/10/15s）</option>
+                            <option value="Kling|3.0-Omni" data-durations="5,10,15" data-resolutions="720P,1080P,2K,4K">🔊 可灵 3.0-Omni（5/10/15s）</option>
+                            <option value="Kling|3.0-turbo" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="720P,1080P,2K,4K">🔊 可灵 3.0-turbo（3~15s）</option>
+                            <option value="VS|2.0" data-durations="4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="480P,720P,1080P,2K,4K">🔊 VS 2.0（4~15s）</option>
+                            <option value="VS|2.0-fast" data-durations="4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="480P,720P,1080P,2K,4K">🔊 VS 2.0-fast（4~15s）</option>
+                            <option value="Vidu|q3-pro" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="720P,1080P,2K,4K">🔊 Vidu q3-pro（1~15s）</option>
+                            <option value="Vidu|q3" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="720P,1080P,2K,4K">🔊 Vidu q3（1~15s）</option>
+                            <option value="Vidu|q3-turbo" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="720P,1080P,2K,4K">🔊 Vidu q3-turbo（1~15s）</option>
+                            <option value="Hailuo|2.3" data-durations="6,10" data-resolutions="768P,1080P,2K,4K">🔊 海螺 2.3（6/10s）</option>
+                            <option value="Hailuo|2.3-fast" data-durations="6" data-fixed="1" data-resolutions="768P,1080P">🔊 海螺 2.3-fast（固定6s）</option>
+                            <option value="Hailuo|02" data-durations="6" data-fixed="1" data-resolutions="768P,1080P">🔊 海螺 02（固定 6s）</option>
+                            <option value="Hunyuan|1.5" data-durations="5" data-fixed="1" data-resolutions="720P,1080P">混元 1.5（固定 5s）</option>
+                            <option value="OS|2.0" data-durations="4,8,12" data-resolutions="720P">🔊 Sora 2.0（4/8/12s · 720P）</option>
+                            <option value="PixVerse|v6" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="540p,720p,1080p,2k,4k">🔊 PixVerse v6（1~15s · 540P~4K）</option>
+                            <option value="PixVerse|v5.6" data-durations="5,8,10" data-resolutions="540p,720p,1080p,2k,4k">🔊 PixVerse v5.6（5/8/10s）</option>
+                            <option value="PixVerse|c1" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="540p,720p,1080p,2k,4k">🔊 PixVerse c1（1~15s · 口型同步）</option>
+                            <option value="GV|3.1" data-durations="8" data-fixed="1" data-resolutions="720P,1080P,2K,4K">🔊 GV 3.1（固定 8s）</option>
+                            <option value="GV|3.1-fast" data-durations="8" data-fixed="1" data-resolutions="720P,1080P">🔊 GV 3.1-fast（固定 8s）</option>
+                            <option value="GV|3.1-lite" data-durations="8" data-fixed="1" data-resolutions="720P,1080P">🔊 GV 3.1-lite（固定 8s）</option>
+                            <option value="Jimeng|3.0pro" data-durations="5,10" data-resolutions="720P,1080P">即梦 3.0pro（5/10s）</option>
+                            <option value="Mingmou|1.0" data-durations="5" data-fixed="1" data-resolutions="720P,1080P">鸣眸 1.0（固定 5s）</option>
+                            <option value="H2|1.1" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15" data-resolutions="720P,1080P,2K,4K">H2 1.1（3~15s）</option>
+                        </optgroup>
+                        <optgroup label="其他">
+                            <option value="seedance|2.0" data-durations="5,10" data-resolutions="720P,1080P">Seedance 2.0（5/10s）</option>
+                            <option value="seedance|2.0-fast" data-durations="5,10" data-resolutions="720P,1080P">Seedance 快速（5/10s）</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">📐</span>
+                    <select id="chat-video-ratio" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="9:16" selected>9:16 竖屏</option>
+                        <option value="16:9">16:9 横屏</option>
+                        <option value="1:1">1:1</option>
+                        <option value="4:3">4:3</option>
+                        <option value="3:4">3:4</option>
+                        <option value="21:9">21:9 超宽</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">📏</span>
+                    <select id="chat-video-resolution" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="480p">480p (SD)</option>
+                        <option value="720p" selected>720p (HD)</option>
+                        <option value="768p">768p</option>
+                        <option value="1080p">1080p (Full HD)</option>
+                        <option value="1k">1K</option>
+                        <option value="2k">2K</option>
+                        <option value="4k">4K</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">⏱️</span>
+                    <select id="chat-video-duration" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="4">4秒</option>
+                        <option value="5" selected>5秒</option>
+                        <option value="10">10秒</option>
+                        <option value="15">15秒</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px">
+                    <span style="font-size:11px">🎯</span>
+                    <select id="chat-video-quality" style="padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-input);color:var(--text-primary);font-size:11px;cursor:pointer">
+                        <option value="standard" selected>标准</option>
+                        <option value="hq">高清</option>
+                    </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:3px" title="音画同出：生成视频时自动配音效（仅支持标记🔊的模型）">
+                    <span style="font-size:11px">🔊</span>
+                    <label style="display:flex;align-items:center;gap:2px;font-size:11px;color:var(--text-muted);cursor:pointer">
+                        <input type="checkbox" id="chat-video-audio" checked style="accent-color:var(--fire-1);width:13px;height:13px">
+                        配音
+                    </label>
+                </div>
+                <!-- 图生视频：上传首帧 -->
+                <div style="display:flex;align-items:center;gap:3px">
+                    <label for="chat-vid-ref" style="cursor:pointer;padding:3px 6px;border:1px dashed var(--border);border-radius:5px;font-size:11px;color:var(--text-muted)" title="图生视频：上传一张首帧参考图">🎞️ 首帧图</label>
+                    <input type="file" id="chat-vid-ref" accept="image/*" style="display:none" onchange="onVidRefChange(this)">
+                    <span id="chat-vid-ref-name" style="font-size:10px;color:var(--fire-1);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+                    <span id="chat-vid-ref-clear" style="display:none;cursor:pointer;color:var(--text-muted);font-size:11px" onclick="clearVidRef()">✕</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 高级参数（默认隐藏，仅图文模式生效） -->
+        <div id="chat-advanced-params" style="display:none;margin-top:8px;padding:8px;background:var(--bg-input);border-radius:6px">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+                <div style="flex:1;min-width:120px">
+                    <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:2px">负向提示词</label>
+                    <input type="text" id="chat-negative-prompt" placeholder="不想出现的内容（如：模糊、水印）" style="width:100%;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:var(--bg-card);color:var(--text-primary)">
+                </div>
+                <div style="min-width:80px">
+                    <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:2px">随机种子</label>
+                    <input type="number" id="chat-seed" placeholder="随机" style="width:80px;padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:var(--bg-card);color:var(--text-primary)">
+                </div>
+                <div style="min-width:80px">
+                    <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:2px">优化提示词</label>
+                    <select id="chat-enhance-prompt" style="padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:11px;background:var(--bg-card);color:var(--text-primary)">
+                        <option value="">默认</option>
+                        <option value="Enabled">开启</option>
+                        <option value="Disabled">关闭</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="chat-text" placeholder="输入你的创作需求..." onkeypress="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+    </div>
+    <div id="chat-ref-preview" style="display:none;padding:6px 12px;background:rgba(255,107,53,0.06);border-top:1px solid var(--border);font-size:11px;color:var(--text-secondary)"></div>
+</div>
+
+<!-- 内容编辑弹窗 -->
+<!-- 帖子预览弹窗（模拟小红书样式） -->
+<div class="modal-overlay" id="modal-preview" onclick="if(event.target===this)closeM('modal-preview')">
+    <div class="modal" style="max-width:400px;max-height:88vh;padding:0;overflow:hidden;background:white;color:#333;display:flex;flex-direction:column" onclick="event.stopPropagation()">
+        <div id="preview-body" style="overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch">
+            <div class="spinner"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-edit">
+    <div class="modal" style="max-width:640px;max-height:90vh;overflow-y:auto">
+        <h3>编辑内容</h3>
+        <form id="form-edit" onsubmit="saveEdit(event)">
+            <input type="hidden" name="id">
+            <div class="form-group">
+                <label>标题</label>
+                <input type="text" name="title" required>
+            </div>
+            <div class="form-group">
+                <label>正文</label>
+                <textarea name="body" style="min-height:140px"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>平台</label>
+                    <select name="platform">
+                        <option value="xiaohongshu">小红书</option>
+                        <option value="douyin">抖音</option>
+                        <option value="wechat_channel">视频号</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>状态</label>
+                    <select name="status">
+                        <option value="draft">草稿</option>
+                        <option value="pending_review">待审核</option>
+                        <option value="approved">已通过</option>
+                        <option value="scheduled">已排期</option>
+                        <option value="published">已发布</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>标签（逗号分隔）</label>
+                <input type="text" name="tags" placeholder="治愈,生活,猫咪">
+            </div>
+            <div class="form-group">
+                <label>图片 <span style="font-weight:400;font-size:12px;color:var(--text-muted)">（点击上传或拖拽，多张可拖动调整顺序）</span></label>
+                <div id="edit-img-grid" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"></div>
+                <div id="edit-img-tip" style="display:none;font-size:11px;color:var(--text-muted);margin-bottom:6px">💡 拖动图片调整发布顺序，左上角数字为当前序号</div>
+                <div id="edit-img-drop" onclick="document.getElementById('edit-img-input').click()"
+                     ondragover="event.preventDefault();this.style.borderColor='var(--primary)'"
+                     ondragleave="this.style.borderColor='var(--border)'"
+                     ondrop="event.preventDefault();this.style.borderColor='var(--border)';editHandleFiles(event.dataTransfer.files)"
+                     style="border:2px dashed var(--border);border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:var(--text-muted);font-size:13px;transition:border-color .2s">
+                    + 点击上传图片 / 拖拽到此区域
+                </div>
+                <input type="file" id="edit-img-input" accept="image/*" multiple style="display:none" onchange="editHandleFiles(this.files)">
+                <input type="hidden" name="images" id="edit-images-hidden">
+            </div>
+            <div class="form-group">
+                <label>视频 <span style="font-weight:400;font-size:12px;color:var(--text-muted)">（点击上传或拖拽）</span></label>
+                <div id="edit-video-preview" style="margin-bottom:8px"></div>
+                <div id="edit-video-drop" onclick="document.getElementById('edit-video-input').click()"
+                     ondragover="event.preventDefault();this.style.borderColor='var(--primary)'"
+                     ondragleave="this.style.borderColor='var(--border)'"
+                     ondrop="event.preventDefault();this.style.borderColor='var(--border)';editHandleVideo(event.dataTransfer.files[0])"
+                     style="border:2px dashed var(--border);border-radius:8px;padding:20px;text-align:center;cursor:pointer;color:var(--text-muted);font-size:13px;transition:border-color .2s">
+                    + 点击上传视频 / 拖拽到此区域
+                </div>
+                <input type="file" id="edit-video-input" accept="video/*" style="display:none" onchange="editHandleVideo(this.files[0])">
+                <input type="hidden" name="video_url" id="edit-video-hidden">
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+                <button type="button" class="btn btn-outline" onclick="closeM('modal-edit')">取消</button>
+                <button type="submit" class="btn btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 扫码登录弹窗 -->
+<div class="modal-overlay" id="modal-scan">
+    <div class="modal" style="max-width:560px;max-height:88vh;overflow-y:auto">
+        <h3>扫码登录</h3>
+        <div style="text-align:center;padding:20px" id="scan-box">
+            <div class="spinner"></div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:10px">获取二维码中...</p>
+        </div>
+        <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:10px">扫码后 cookies 会自动保存，有效期约 30 天</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+            <button class="btn btn-outline" onclick="closeM('modal-scan')">关闭</button>
+            <button class="btn btn-primary" onclick="checkLoginStatus()">检查状态</button>
+        </div>
+    </div>
+</div>
+
+<!-- 登录弹窗 -->
+<div class="modal-overlay" id="modal-login">
+    <div class="modal" style="max-width:640px;max-height:90vh;overflow-y:auto">
+        <h3>添加平台账号</h3>
+        <div class="form-row" style="margin-bottom: 18px;">
+            <div class="form-group">
+                <label>选择平台</label>
+                <select id="login-platform" onchange="onLoginPlatformChange()">
+                    <option value="xiaohongshu">📕 小红书</option>
+                    <option value="douyin">🎵 抖音</option>
+                    <option value="wechat_channel">💬 微信视频号</option>
+                    <option value="personal_website">🌐 个人网站</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>账号备注名</label>
+                <input type="text" id="login-name" placeholder="例如：运营号1">
+            </div>
+        </div>
+        <!-- 扫码区（小红书/抖音/视频号） -->
+        <div id="scan-section">
+            <div class="qr-box" id="qr-area">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z M20 14h1v1h-1z M17 17h3v1h-3z M14 20h3v1h-3z M20 20h1v1h-1z"/></svg>
+                <p>选择平台和备注名后，点击下方「启动扫码登录」</p>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-outline" onclick="closeM('modal-login')">取消</button>
+                <button class="btn btn-outline" onclick="checkLoginStatus()">检查状态</button>
+                <button class="btn btn-primary" onclick="getLoginQR()">启动扫码登录</button>
+            </div>
+        </div>
+        <!-- 账密区（个人网站） -->
+        <div id="website-section" style="display:none">
+            <div class="form-group" style="margin-bottom:14px">
+                <label>网站地址</label>
+                <input type="text" id="web-url" placeholder="https://你的网站.com（WordPress 站点根地址）">
+            </div>
+            <div class="form-row" style="margin-bottom:14px">
+                <div class="form-group">
+                    <label>登录用户名</label>
+                    <input type="text" id="web-username" placeholder="网站后台用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码 / 应用密码</label>
+                    <input type="password" id="web-password" placeholder="WordPress 建议用『应用密码』">
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom:14px">
+                <label>接口类型</label>
+                <select id="web-apitype">
+                    <option value="wordpress">WordPress（REST API，最常见自建站）</option>
+                    <option value="custom">自定义 JSON 接口</option>
+                </select>
+            </div>
+            <div class="form-group" id="web-custom-ep-group" style="display:none;margin-bottom:14px">
+                <label>自定义发布接口 URL</label>
+                <input type="text" id="web-custom-ep" placeholder="https://你的网站.com/api/posts（POST JSON）">
+            </div>
+            <div class="form-group" id="web-apikey-group" style="display:none;margin-bottom:14px">
+                <label>API Key（x-api-key）</label>
+                <input type="password" id="web-apikey" placeholder="接口鉴权用的 API Key，非必填">
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);background:rgba(59,130,246,0.06);padding:10px 12px;border-radius:8px;line-height:1.7">
+                💡 <b>WordPress 用户</b>：密码请用「应用密码」。在 WP 后台 → 用户 → 个人资料 → 「应用程序密码」处生成一串密码填入这里（比账号密码更安全，且不受两步验证影响）。<br>
+                发布时会自动把文案转为文章、把图片上传为媒体库附件（首图设为特色图）。
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-outline" onclick="closeM('modal-login')">取消</button>
+                <button class="btn btn-outline" onclick="testWebsiteConn()">测试连接</button>
+                <button class="btn btn-primary" onclick="saveWebsiteAccount()">保存账号</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI创作弹窗 -->
+<div class="modal-overlay" id="modal-ai">
+    <div class="modal">
+        <h3>AI 智能创作</h3>
+        <form id="form-ai" onsubmit="doGenerate(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>目标平台</label>
+                    <select name="platform" required onchange="_fillTaskAccounts(this.value, [...document.querySelectorAll('.task-acc-cb:checked')].map(c=>parseInt(c.value)))">
+                        <option value="xiaohongshu">小红书</option>
+                        <option value="douyin">抖音</option>
+                        <option value="wechat_channel">视频号</option>
+                        <option value="personal_website">🌐 个人网站</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>内容类型</label>
+                    <select name="content_type">
+                        <option value="image_text">图文</option>
+                        <option value="video">视频</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>创作主题</label>
+                <input type="text" name="topic" placeholder="输入你想发布的主题" required>
+            </div>
+            <div class="form-group">
+                <label>风格模板（可选 · 选了就按模板生成）</label>
+                <select name="template_id" id="ai-template-select">
+                    <option value="">— 不使用模板 —</option>
+                </select>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:4px">
+                    <a href="javascript:void(0)" onclick="closeM('modal-ai');go('templates')" style="color:var(--accent)">管理风格模板 →</a>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>文案风格</label>
+                    <select name="style">
+                        <option value="casual">轻松日常</option>
+                        <option value="emotional">情绪共鸣</option>
+                        <option value="professional">专业干货</option>
+                        <option value="humorous">幽默趣味</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>配图风格</label>
+                    <select name="image_style">
+                        <option value="minimal">极简卡片</option>
+                        <option value="illustration">插画手绘</option>
+                        <option value="photo">真实照片</option>
+                        <option value="card">信息图表</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>配图数量</label>
+                    <select name="image_count">
+                        <option value="1" selected>1 张</option>
+                        <option value="2">2 张</option>
+                        <option value="3">3 张</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>关键词</label>
+                    <input type="text" name="keywords" placeholder="逗号分隔">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>补充要求</label>
+                <textarea name="extra" placeholder="如：不要用emoji、要像朋友聊天的语气"></textarea>
+            </div>
+
+            <!-- 直接使用素材库内容作为配图/视频（跳过AI生图/生视频） -->
+            <div class="form-group" style="border:1px dashed rgba(59,130,246,0.4);border-radius:8px;padding:10px;background:rgba(59,130,246,0.03)">
+                <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                    <span>📦 直接使用素材库内容（跳过 AI 生成图片/视频）</span>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="openMediaPicker('content')" style="padding:3px 10px;font-size:11px;border-color:rgba(59,130,246,0.4);color:#3b82f6">+ 选素材</button>
+                </label>
+                <div id="ai-content-assets-preview" style="font-size:12px;color:var(--text-muted)">未选择 · 选择后素材直接作为内容配图/视频，仅 AI 生成文案</div>
+                <!-- 多选素材的存储 -->
+                <input type="hidden" name="content_asset_images" id="ai-content-asset-images" value="[]">
+                <input type="hidden" name="content_asset_video" id="ai-content-asset-video" value="">
+            </div>
+
+            <!-- 引用素材库（参考图/参考视频，可选） -->
+            <div class="form-group" style="border:1px dashed var(--border);border-radius:8px;padding:10px;background:rgba(255,107,53,0.03)">
+                <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                    <span>📎 引用素材库（参考图 / 参考视频）</span>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="openMediaPicker('ref')" style="padding:3px 10px;font-size:11px">+ 选素材</button>
+                </label>
+                <div id="ai-ref-asset-preview" style="font-size:12px;color:var(--text-muted)">未引用 · 引用后将作为图生图 / 图生视频的参考素材</div>
+                <input type="hidden" name="ref_asset_id" id="ai-ref-asset-id" value="">
+                <input type="hidden" name="ref_asset_url" id="ai-ref-asset-url" value="">
+                <input type="hidden" name="ref_asset_type" id="ai-ref-asset-type" value="">
+            </div>
+
+            <!-- VOD 模型选择（图文用 image_model；视频用 video_model） -->
+            <div class="form-row" id="ai-image-model-row">
+                <div class="form-group">
+                    <label>🖼️ 图片模型 (VOD AIGC)</label>
+                    <select name="image_model" id="ai-image-model">
+                        <option value="">— 默认（按模型设置中心）—</option>
+                        <optgroup label="OG (image-2)">
+                            <option value="OG|image2_high">image-2 高清 (image2_high)</option>
+                            <option value="OG|image2_medium">image-2 标准 (image2_medium)</option>
+                            <option value="OG|image2_low">image-2 流畅 (image2_low)</option>
+                        </optgroup>
+                        <optgroup label="其他模型">
+                            <option value="Hunyuan|3.0">混元 3.0</option>
+                            <option value="Hunyuan|2.5">混元 2.5</option>
+                            <option value="GG|image_3.0">GG 3.0 (image_3.0)</option>
+                            <option value="GG|image_2.0">GG 2.0 (image_2.0)</option>
+                            <option value="SI|5.0-lite">SI 5.0-lite</option>
+                            <option value="SI|4.5">SI 4.5</option>
+                            <option value="Qwen|image_2">通义万相 (image_2)</option>
+                            <option value="Kling|yin">可灵艺术 (yin)</option>
+                            <option value="Vidu|q2">Vidu q2</option>
+                            <option value="Jimeng|4.0">即梦 4.0</option>
+                            <option value="Jimeng|3.0pro">即梦 3.0 Pro</option>
+                            <option value="MJ|v8.1">Midjourney v8.1</option>
+                            <option value="MJ|v7">Midjourney v7</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🖼️ 图片画幅</label>
+                    <select name="image_aspect">
+                        <option value="">默认</option>
+                        <option value="1:1">1:1</option>
+                        <option value="3:4" selected>3:4 竖版</option>
+                        <option value="4:3">4:3 横版</option>
+                        <option value="9:16">9:16</option>
+                        <option value="16:9">16:9</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row" id="ai-video-model-row" style="display:none">
+                <div class="form-group">
+                    <label>🎬 视频模型 (VOD AIGC)</label>
+                    <select name="video_model" id="ai-video-model" onchange="updateAIModalVideoDuration()">
+                        <option value="">— 默认（按模型设置中心）—</option>
+                        <optgroup label="VOD AIGC">
+                            <option value="Kling|3.0" data-durations="5,10,15">🔊 可灵 3.0（5/10/15s）</option>
+                            <option value="Kling|3.0-Omni" data-durations="5,10,15">🔊 可灵 3.0-Omni（5/10/15s）</option>
+                            <option value="Kling|3.0-turbo" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 可灵 3.0-turbo（3~15s）</option>
+                            <option value="VS|2.0" data-durations="4,5,6,7,8,9,10,11,12,13,14,15">🔊 VS 2.0（4~15s）</option>
+                            <option value="VS|2.0-fast" data-durations="4,5,6,7,8,9,10,11,12,13,14,15">🔊 VS 2.0-fast（4~15s）</option>
+                            <option value="Vidu|q3-pro" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3-pro（1~15s）</option>
+                            <option value="Vidu|q3" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3（1~15s）</option>
+                            <option value="Vidu|q3-turbo" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 Vidu q3-turbo（1~15s）</option>
+                            <option value="Hailuo|2.3" data-durations="6,10">🔊 海螺 2.3（6/10s）</option>
+                            <option value="Hailuo|2.3-fast" data-durations="6" data-fixed="1">🔊 海螺 2.3-fast（固定6s）</option>
+                            <option value="Hailuo|02" data-durations="6" data-fixed="1">🔊 海螺 02（固定6s）</option>
+                            <option value="Hunyuan|1.5" data-durations="5" data-fixed="1">混元 1.5（固定5s）</option>
+                            <option value="OS|2.0" data-durations="4,8,12">🔊 Sora 2.0（4/8/12s）</option>
+                            <option value="GV|3.1" data-durations="8" data-fixed="1">🔊 GV 3.1（固定8s）</option>
+                            <option value="GV|3.1-fast" data-durations="8" data-fixed="1">🔊 GV 3.1-fast（固定8s）</option>
+                            <option value="GV|3.1-lite" data-durations="8" data-fixed="1">🔊 GV 3.1-lite（固定8s）</option>
+                            <option value="PixVerse|v6" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 PixVerse v6（1~15s）</option>
+                            <option value="PixVerse|v5.6" data-durations="5,8,10">🔊 PixVerse v5.6（5/8/10s）</option>
+                            <option value="PixVerse|c1" data-durations="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15">🔊 PixVerse c1（1~15s · 口型同步）</option>
+                            <option value="Jimeng|3.0pro" data-durations="5,10">即梦 3.0 Pro（5/10s）</option>
+                            <option value="Mingmou|1.0" data-durations="5" data-fixed="1">鸣眸 1.0（固定5s）</option>
+                            <option value="H2|1.1" data-durations="3,4,5,6,7,8,9,10,11,12,13,14,15">H2 1.1（3~15s）</option>
+                            <option value="Wan|2.2" data-durations="5,10">Wan 2.2（5/10s）</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🎬 时长 / 画幅</label>
+                    <div style="display:flex;gap:6px">
+                        <select name="video_duration" id="ai-video-duration" style="flex:1">
+                            <option value="">时长</option>
+                            <option value="5">5s</option>
+                            <option value="6">6s</option>
+                            <option value="8">8s</option>
+                            <option value="10" selected>10s</option>
+                            <option value="12">12s</option>
+                            <option value="15">15s</option>
+                        </select>
+                        <select name="video_aspect" style="flex:1">
+                            <option value="9:16" selected>9:16 竖屏</option>
+                            <option value="16:9">16:9 横屏</option>
+                            <option value="1:1">1:1 方形</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-outline" onclick="closeM('modal-ai')">取消</button>
+                <button type="submit" class="btn btn-primary">开始生成</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HOT AI · 登录</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+html,body{height:100%;overflow:hidden}
+body{background:#06070a;color:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+
+/* 流动渐变背景 */
+.bg-gradient{position:fixed;inset:0;background:
+    radial-gradient(ellipse at 20% 30%, rgba(255,107,53,0.20) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(220,38,38,0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(251,146,60,0.12) 0%, transparent 60%);
+    animation: bgShift 20s ease-in-out infinite alternate}
+@keyframes bgShift{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(20deg)}}
+
+/* 网格 */
+.grid{position:fixed;inset:0;
+    background-image:
+        linear-gradient(rgba(255,107,53,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,107,53,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);}
+
+/* 浮动光球 */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.6;pointer-events:none}
+.orb1{width:500px;height:500px;background:#ff6b35;top:-150px;left:-150px;animation:orb1 25s ease-in-out infinite}
+.orb2{width:600px;height:600px;background:#dc2626;bottom:-200px;right:-200px;animation:orb2 30s ease-in-out infinite}
+.orb3{width:300px;height:300px;background:#fb923c;top:50%;right:10%;animation:orb3 18s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(150px,200px) scale(1.2)}}
+@keyframes orb2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-200px,-150px) scale(0.9)}}
+@keyframes orb3{0%,100%{transform:translate(0,0)}33%{transform:translate(-100px,80px)}66%{transform:translate(60px,-100px)}}
+
+/* 粒子 */
+.particle{position:fixed;width:3px;height:3px;background:#ff6b35;border-radius:50%;pointer-events:none;box-shadow:0 0 10px #ff6b35}
+
+/* 主容器 */
+.wrap{position:relative;display:flex;width:920px;max-width:95vw;height:600px;max-height:90vh;background:rgba(15,16,20,0.7);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);border:1px solid rgba(255,107,53,0.18);border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,0.7), 0 0 80px rgba(255,107,53,0.1)}
+
+/* 左侧介绍区 */
+.left{flex:1.1;padding:50px 44px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg, rgba(255,107,53,0.10), rgba(220,38,38,0.06));position:relative;overflow:hidden}
+.left::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,53,0.3),transparent 70%);border-radius:50%}
+.brand{display:flex;align-items:center;gap:14px;position:relative}
+.brand-icon{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,#ff6b35,#dc2626);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 12px 30px rgba(255,107,53,0.4)}
+.brand-name{font-size:30px;font-weight:900;letter-spacing:1px;background:linear-gradient(135deg,#ff6b35,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-tag{font-size:12px;color:#aaa;margin-top:2px;letter-spacing:2px}
+.tagline{font-size:32px;font-weight:800;line-height:1.4;margin-top:auto;margin-bottom:24px;position:relative}
+.tagline span{display:block}
+.tagline .grad{background:linear-gradient(135deg,#ff6b35,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.feature{position:relative;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#ccc}
+.feature::before{content:'';width:6px;height:6px;background:#ff6b35;border-radius:50%;box-shadow:0 0 10px #ff6b35}
+.cred{position:relative;margin-top:24px;font-size:11px;color:#666;letter-spacing:1.5px}
+
+/* 右侧表单区 */
+.right{flex:1;padding:50px 44px;display:flex;flex-direction:column;justify-content:center;background:rgba(0,0,0,0.2);position:relative}
+.title{font-size:26px;font-weight:800;margin-bottom:6px;background:linear-gradient(90deg,#fff,#ccc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{font-size:13px;color:#888;margin-bottom:28px}
+
+.tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.tab{flex:1;padding:11px 0;text-align:center;font-size:14px;color:#888;cursor:pointer;border-bottom:2px solid transparent;transition:all .25s;font-weight:500}
+.tab.active{color:#ff6b35;border-bottom-color:#ff6b35;font-weight:600}
+.tab:hover:not(.active){color:#bbb}
+
+.fg{margin-bottom:18px;position:relative}
+.fg label{display:block;font-size:11px;color:#888;margin-bottom:7px;letter-spacing:0.5px;font-weight:500;text-transform:uppercase}
+.fg input{width:100%;padding:12px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;color:#fff;font-size:14px;outline:none;transition:all .25s}
+.fg input:focus{border-color:#ff6b35;background:rgba(255,107,53,0.06);box-shadow:0 0 0 3px rgba(255,107,53,0.15)}
+.fg input::placeholder{color:#555}
+
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#ff6b35,#dc2626);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;margin-top:6px;letter-spacing:1px;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s}
+.btn:hover{box-shadow:0 12px 32px rgba(255,107,53,0.45);transform:translateY(-2px)}
+.btn:hover::before{left:100%}
+.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+
+.err{color:#ef4444;font-size:12px;margin-top:10px;min-height:16px;line-height:1.5}
+.err.ok{color:#10b981}
+
+.foot{text-align:center;margin-top:18px;font-size:11px;color:#444;letter-spacing:0.5px}
+
+/* 移动端 */
+@media(max-width:720px){
+    .left{display:none}
+    .right{padding:40px 28px}
+    .wrap{width:90vw;height:auto;max-height:90vh}
+}
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+<div class="grid"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div id="particles"></div>
+
+<div class="wrap">
+    <div class="left">
+        <div class="brand">
+            <div class="brand-icon">🔥</div>
+            <div>
+                <div class="brand-name">HOT AI</div>
+                <div class="brand-tag">HEAT YOUR CONTENT</div>
+            </div>
+        </div>
+        <div>
+            <div class="tagline">
+                <span>一句话生成内容</span>
+                <span class="grad">一键发布到全网</span>
+            </div>
+            <div class="feature">VOD AIGC 多模型矩阵 · 可灵/Sora/Vidu/海螺</div>
+            <div class="feature">小红书 · 抖音 · 视频号 三端同步发布</div>
+            <div class="feature">多账号矩阵 · 智能去 AI 化 · 风险规避</div>
+            <div class="cred">© 2026 HOT AI · MULTI-PLATFORM AI CREATION</div>
+        </div>
+    </div>
+    <div class="right">
+        <div class="title" id="form-title">欢迎回来</div>
+        <div class="subtitle" id="form-subtitle">登录你的运营工作台</div>
+
+        <div class="tabs">
+            <div class="tab active" id="tab-login" onclick="switchTab('login')">登录</div>
+            <div class="tab" id="tab-register" onclick="switchTab('register')">注册</div>
+        </div>
+
+        <!-- 登录 -->
+        <div id="form-login">
+            <div class="fg">
+                <label>账号</label>
+                <input type="text" id="login-username" placeholder="请输入用户名" autofocus autocomplete="username">
+            </div>
+            <div class="fg">
+                <label>密码</label>
+                <input type="password" id="login-password" placeholder="请输入密码" onkeypress="if(event.key==='Enter')doLogin()" autocomplete="current-password">
+            </div>
+            <button class="btn" onclick="doLogin()" id="btn-login">登 录</button>
+            <div class="err" id="login-err"></div>
+        </div>
+
+        <!-- 注册 -->
+        <div id="form-register" style="display:none">
+            <div class="fg">
+                <label>用户名</label>
+                <input type="text" id="reg-username" placeholder="3-20 个字符">
+            </div>
+            <div class="fg">
+                <label>邮箱</label>
+                <input type="email" id="reg-email" placeholder="your@email.com">
+            </div>
+            <div class="fg">
+                <label>密码</label>
+                <input type="password" id="reg-password" placeholder="至少 4 位">
+            </div>
+            <div class="fg">
+                <label>昵称（可选）</label>
+                <input type="text" id="reg-nickname">
+            </div>
+            <button class="btn" onclick="doRegister()" id="btn-register">注 册</button>
+            <div class="err" id="reg-err"></div>
+        </div>
+
+        <div class="foot">遇到问题？请联系管理员开通运营权限</div>
+    </div>
+</div>
+
+<script>
+function switchTab(t){
+    document.getElementById('tab-login').classList.toggle('active', t==='login');
+    document.getElementById('tab-register').classList.toggle('active', t==='register');
+    document.getElementById('form-login').style.display = t==='login'?'':'none';
+    document.getElementById('form-register').style.display = t==='register'?'':'none';
+    document.getElementById('form-title').textContent = t==='login'?'欢迎回来':'创建账号';
+    document.getElementById('form-subtitle').textContent = t==='login'?'登录你的运营工作台':'加入 HOT AI 创作矩阵（注册后需管理员审批）';
+}
+
+// 支持 ?tab=register / ?redirect= 参数
+(function initLoginTab(){
+    try {
+        const params = new URLSearchParams(location.search);
+        const tab = params.get('tab');
+        if (tab === 'register') switchTab('register');
+    } catch(e){}
+})();
+
+async function doLogin(){
+    const u = document.getElementById('login-username').value.trim();
+    const p = document.getElementById('login-password').value;
+    const err = document.getElementById('login-err');
+    const btn = document.getElementById('btn-login');
+    err.textContent = ''; err.classList.remove('ok');
+    if(!u || !p){ err.textContent='请输入用户名和密码'; return; }
+    btn.disabled = true; btn.textContent = '登录中...';
+    try{
+        const r = await fetch('/auth/login', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({username:u, password:p})
+        });
+        const d = await r.json();
+        if(!r.ok){ throw new Error(d.detail || '登录失败'); }
+        localStorage.setItem('hotai_token', d.access_token);
+        localStorage.setItem('hotai_user', JSON.stringify(d.user));
+        err.classList.add('ok'); err.textContent='✅ 登录成功，正在跳转...';
+        // 支持 ?redirect= 参数跳回原页面
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect') || '/social/';
+        setTimeout(()=>{ window.location.href = redirect; }, 400);
+    } catch(e){
+        err.textContent = '❌ ' + e.message;
+        btn.disabled = false; btn.textContent = '登 录';
+    }
+}
+
+async function doRegister(){
+    const u = document.getElementById('reg-username').value.trim();
+    const e = document.getElementById('reg-email').value.trim();
+    const p = document.getElementById('reg-password').value;
+    const n = document.getElementById('reg-nickname').value.trim();
+    const err = document.getElementById('reg-err');
+    const btn = document.getElementById('btn-register');
+    err.textContent = ''; err.classList.remove('ok');
+    if(!u || !e || !p){ err.textContent='用户名、邮箱、密码必填'; return; }
+    btn.disabled = true; btn.textContent = '注册中...';
+    try{
+        const r = await fetch('/auth/register', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({username:u, email:e, password:p, nickname:n||u})
+        });
+        const d = await r.json();
+        if(!r.ok){ throw new Error(d.detail || '注册失败'); }
+        err.classList.add('ok');
+        err.textContent = '✅ 注册申请已提交！请等待管理员审批后即可登录使用。';
+        btn.disabled = false; btn.textContent = '注 册';
+        setTimeout(()=>{ switchTab('login'); document.getElementById('login-username').value=u; }, 2500);
+    } catch(ex){
+        err.textContent = '❌ ' + ex.message;
+        btn.disabled = false; btn.textContent = '注 册';
+    }
+}
+
+// 已登录则直接跳
+const token = localStorage.getItem('hotai_token');
+if(token){
+    fetch('/auth/me', {headers:{'Authorization':'Bearer '+token}})
+    .then(r => r.ok?r.json():Promise.reject())
+    .then(u => {
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect') || '/social/';
+        window.location.href = redirect;
+    }).catch(()=>{ localStorage.removeItem('hotai_token'); });
+}
+
+// 粒子
+(function(){
+    const root = document.getElementById('particles');
+    for(let i=0;i<30;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const x = Math.random()*100, y = Math.random()*100;
+        p.style.left = x+'%'; p.style.top = y+'%';
+        p.style.opacity = (0.2 + Math.random()*0.6).toFixed(2);
+        p.style.animation = `pfloat ${15+Math.random()*15}s ease-in-out ${Math.random()*5}s infinite alternate`;
+        root.appendChild(p);
+    }
+    const style = document.createElement('style');
+    style.textContent = `@keyframes pfloat{from{transform:translate(0,0)}to{transform:translate(${Math.random()*100-50}px,${Math.random()*100-50}px)}}`;
+    document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>
